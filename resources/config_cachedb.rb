@@ -37,6 +37,12 @@ property :redis_server_host, String
 property :redis_server_port, Integer
 
 property :redis_timeout, Integer
+property :cachedb_no_store, [String, true, false],
+          coerce: proc { |p| unbound_yes_no?(p) }
+property :redis_server_path, String, regex: %r{\A/[^\r\n]+\z}
+property :redis_logical_db, Integer, callbacks: { 'must be nonnegative' => proc { |v| v >= 0 } }
+property :redis_connect_timeout, Integer, callbacks: { 'must be positive' => proc(&:positive?) }
+property :redis_command_timeout, Integer, callbacks: { 'must be positive' => proc(&:positive?) }
 
 property :redis_expire_records, [String, true, false],
           coerce: proc { |p| unbound_yes_no?(p) }
@@ -57,6 +63,11 @@ action_class do
   def do_template_action(action_type)
     cachedb_config = {
       'backend' => new_resource.backend,
+      'cachedb-no-store' => new_resource.cachedb_no_store,
+      'redis-server-path' => new_resource.redis_server_path,
+      'redis-logical-db' => new_resource.redis_logical_db,
+      'redis-connect-timeout' => new_resource.redis_connect_timeout,
+      'redis-command-timeout' => new_resource.redis_command_timeout,
       'secret-seed' => new_resource.secret_seed,
       'redis-server-host' => new_resource.redis_server_host,
       'redis-server-port' => new_resource.redis_server_port,

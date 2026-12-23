@@ -30,7 +30,7 @@ property :config_file, String,
 
 property :python_script, [String, Array],
           coerce: proc { |p| Array(p) },
-          required: true
+          required: %i(create create_if_missing)
 
 load_current_value do |new_resource|
   current_value_does_not_exist! unless ::File.exist?(new_resource.config_file)
@@ -46,7 +46,7 @@ action_class do
   include Unbound::Cookbook::Helpers
 
   def do_template_action(action_type)
-    declare_resource(:package, 'python3-unbound')
+    declare_resource(:package, 'python3-unbound') unless action_type == :delete
 
     config = {
       'python' => {

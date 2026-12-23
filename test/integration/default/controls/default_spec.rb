@@ -39,6 +39,8 @@ control 'unbound-config-01' do
     it { should exist }
     its('content') { should match(/interface: 127\.0\.0\.1/) }
     its('content') { should match(include_pattern) }
+    its('content') { should include 'prefetch: yes' }
+    its('content') { should include 'log-queries: no' }
   end
 
   describe file("#{conf_dir}/forward-zone-test.zone.conf") do

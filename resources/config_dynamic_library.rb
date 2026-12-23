@@ -46,7 +46,7 @@ action_class do
 
   def do_template_action(action_type)
     config = {
-      'dynlib-file' => new_resource.dynlib_file.dup,
+      'dynlib' => { 'dynlib-file' => new_resource.dynlib_file.dup }.compact,
     }
 
     perform_config_action(config, action_type)

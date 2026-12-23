@@ -63,7 +63,7 @@ property :for_downstream, [String, true, false],
           coerce: proc { |p| unbound_yes_no?(p) }
 
 property :tags, [String, Array],
-          coerce: proc { |p| "\"#{p.to_a.join(' ')} \"" }
+          coerce: proc { |p| "\"#{Array(p).join(' ')}\"" }
 
 load_current_value do |new_resource|
   current_value_does_not_exist! unless ::File.exist?(new_resource.config_file)
@@ -90,7 +90,7 @@ action_class do
       'rpz-cname-override' => new_resource.rpz_cname_override,
       'rpz-log' => new_resource.rpz_log,
       'rpz-log-name' => new_resource.rpz_log_name,
-      'rpz-signal-nxfomain-ra' => new_resource.rpz_signal_nxdomain_ra,
+      'rpz-signal-nxdomain-ra' => new_resource.rpz_signal_nxdomain_ra,
       'for-downstream' => new_resource.for_downstream,
       'tags' => new_resource.tags.dup,
     }.compact

@@ -12,7 +12,12 @@
 
 ## Actions
 
-- None
+- `:create`
+- `:create_if_missing`
+- `:delete`
+
+Use a domain string or an array of domains for `dns64_ignore_aaaa`.
+Each domain becomes a separate directive.
 
 ## Properties
 
@@ -21,4 +26,4 @@
 | `config_file`       |       | String              |         | Set to override unbound configuration file. |                |
 | `dns64_prefix`      |       | String              |         |                                             |                |
 | `dns64_synthall`    |       | String, true, false |         |                                             |                |
-| `dns64_ignore_aaaa` |       | String              |         |                                             |                |
+| `dns64_ignore_aaaa` |       | String, Array       |         |                                             |                |
