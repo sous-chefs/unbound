@@ -12,7 +12,12 @@
 
 ## Actions
 
-- None
+- `:create`
+- `:create_if_missing`
+- `:delete`
+
+Each `dynlib_file` entry is written in a `dynlib` section. Enable the
+module in your server configuration on a build that supports it.
 
 ## Properties
 

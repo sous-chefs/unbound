@@ -27,6 +27,9 @@ property :config_test, [true, false],
           default: true,
           description: 'Perform configuration file test before performing service action'
 
+property :config_test_file, String, regex: %r{\A/[^\r\n]+\z}
+property :config_test_timeout, Integer, callbacks: { 'must be positive' => proc(&:positive?) }
+
 property :config_test_fail_action, Symbol,
           equal_to: %i(raise log),
           default: :raise,
@@ -34,15 +37,21 @@ property :config_test_fail_action, Symbol,
 
 action_class do
   def perform_config_test
-    cmd = shell_out('/usr/sbin/unbound-checkconf')
+    args = ['/usr/sbin/unbound-checkconf']
+    args << new_resource.config_test_file if new_resource.config_test_file
+    options = { timeout: new_resource.config_test_timeout }.compact
+    cmd = shell_out(*args, **options)
     cmd.error!
-  rescue Mixlib::ShellOut::ShellCommandFailed
+    true
+  rescue Mixlib::ShellOut::ShellCommandFailed, Mixlib::ShellOut::CommandTimeout => e
+    details = cmd ? cmd.stderr : e.message
     if new_resource.config_test_fail_action.eql?(:log)
       Chef::Log.error("Configuration test failed, #{new_resource.service_name} #{action} action aborted!\n\n" \
-                      "Error\n-----\n#{cmd.stderr}")
+                      "Error\n-----\n#{details}")
+      false
     else
       raise "Configuration test failed, #{new_resource.service_name} #{action} action aborted!\n\n" \
-            "Error\n-----\nAction: #{action}\n#{cmd.stderr}"
+            "Error\n-----\nAction: #{action}\n#{details}"
     end
   end
 
@@ -50,7 +59,7 @@ action_class do
     with_run_context(:root) do
       if %i(start restart reload).include?(service_action)
         if new_resource.config_test
-          perform_config_test
+          next unless perform_config_test
           Chef::Log.info("Configuration test passed, creating #{new_resource.service_name} #{new_resource.declared_type} resource with action #{service_action}")
         else
           Chef::Log.info("Configuration test disabled, creating #{new_resource.service_name} #{new_resource.declared_type} resource with action #{service_action}")

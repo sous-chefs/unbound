@@ -33,7 +33,7 @@ property :dns64_prefix, String
 property :dns64_synthall, [String, true, false],
           coerce: proc { |p| unbound_yes_no?(p) }
 
-property :dns64_ignore_aaaa, String
+property :dns64_ignore_aaaa, [String, Array]
 
 load_current_value do |new_resource|
   current_value_does_not_exist! unless ::File.exist?(new_resource.config_file)

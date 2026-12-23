@@ -22,3 +22,11 @@
 | `sort`                |       | true, false |         |                                                                         |                |
 | `template_properties` |       | Hash        |         |                                                                         |                |
 | `extra_options`       |       | Hash        |         |                                                                         |                |
+
+## Extending configuration
+
+Hash values of true and false render as `yes` and `no`. An `extra_options`
+section merges into the matching resource section. Matching directives
+are replaced, including arrays, and unrelated directives stay in place.
+For example, `extra_options(server: { 'prefetch' => true })` keeps existing
+server interfaces and enables prefetching.

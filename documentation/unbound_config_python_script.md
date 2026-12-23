@@ -12,7 +12,13 @@
 
 ## Actions
 
-- None
+- `:create`
+- `:create_if_missing`
+- `:delete`
+
+The create actions install the Python support package and require
+`python_script`. Delete removes the fragment without installing packages
+or requiring the original script name.
 
 ## Properties
 

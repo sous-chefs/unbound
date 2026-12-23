@@ -3,6 +3,7 @@
 unbound_package 'unbound'
 
 unbound_config 'unbound' do
+  extra_options(server: { 'prefetch' => true, 'log-queries' => false })
   server({
            verbosity: 1,
            chroot: '',
@@ -33,5 +34,7 @@ end
 
 unbound_service 'unbound start' do
   service_name 'unbound'
+  config_test_file '/etc/unbound/unbound.conf'
+  config_test_timeout 30
   action :start
 end

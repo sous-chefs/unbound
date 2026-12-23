@@ -81,8 +81,9 @@ module Unbound
           end
         end
 
-        config.merge!(new_resource.extra_options.dup) unless new_resource.extra_options.empty?
-        config = normalize_config_keys(config)
+        config = normalize_config_keys(config).merge(normalize_config_keys(new_resource.extra_options)) do |_section, current, override|
+          current.is_a?(Hash) && override.is_a?(Hash) ? current.merge(override) : override
+        end
 
         if new_resource.sort
           deepsort?
@@ -108,6 +109,8 @@ module Unbound
           config.each_with_object({}) do |(key, value), normalized|
             normalized[key.to_s] = normalize_config_keys(value)
           end
+        when true, false
+          unbound_yes_no?(config)
         when Array
           config.map { |value| normalize_config_keys(value) }
         else

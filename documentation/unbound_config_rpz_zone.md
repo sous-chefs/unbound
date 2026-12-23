@@ -12,7 +12,12 @@
 
 ## Actions
 
-- None
+- `:create`
+- `:create_if_missing`
+- `:delete`
+
+Supply `tags` as a single tag or an array. The template quotes the tag
+list. Set `rpz_signal_nxdomain_ra` to emit `rpz-signal-nxdomain-ra`.
 
 ## Properties
 
