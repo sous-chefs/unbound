@@ -2,6 +2,13 @@
 
 This file is used to list changes made in each version of the unbound cookbook.
 
+## [5.1.0](https://github.com/sous-chefs/unbound/compare/v5.0.0...v5.1.0) (2026-12-23)
+
+
+### Features
+
+* validate Unbound service changes and configure Redis caching ([#114](https://github.com/sous-chefs/unbound/issues/114)) ([ecb4e97](https://github.com/sous-chefs/unbound/commit/ecb4e97a5b7d5144d8131ab12301e95ac011f782))
+
 ## [5.0.0](https://github.com/sous-chefs/unbound/compare/v4.0.0...v5.0.0) (2026-12-08)
 
 
